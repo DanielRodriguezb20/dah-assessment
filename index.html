@@ -44,8 +44,10 @@
   /* nav */
   .nav{position:sticky;top:0;z-index:20;background:rgba(14,59,84,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
   .nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
-  .brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:600;letter-spacing:-.01em;text-decoration:none;margin-right:auto}
+  .brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:600;letter-spacing:-.01em;text-decoration:none;margin-right:auto;white-space:nowrap}
   .brand svg{width:26px;height:26px;flex:none}
+  .nav .btn.small{white-space:nowrap;flex:none}
+  @media(max-width:420px){.brand{font-size:14px}.brand svg{width:22px;height:22px}.nav .btn.small{padding:9px 14px;font-size:13px}}
   .nav a.link{color:var(--cyan-soft);text-decoration:none;font-size:14px;padding:8px 4px;display:none}
   .nav a.link:hover{color:#fff}
   @media(min-width:820px){.nav a.link{display:inline}}
@@ -96,7 +98,7 @@
   .bar i{display:block;height:100%;width:50%;background:var(--high-fg);border-radius:99px}
 
   /* sections */
-  section{padding:64px 0}
+  section{padding:64px 0;scroll-margin-top:76px}
   section.tight{padding:48px 0}
   .sec-head{max-width:62ch}
   h2{margin:0 0 10px;font-size:clamp(22px,3vw,30px);letter-spacing:-.02em;line-height:1.2}
@@ -161,7 +163,7 @@
     <a class="link" href="#capturas">Capturas</a>
     <a class="link" href="#como-funciona">Arquitectura</a>
     <a class="link" href="#api">API</a>
-    <a class="btn small cyan" href="https://dah-assessment-apk.netlify.app/app-release.apk">Descargar APK</a>
+    <a class="btn small cyan" href="app-release.apk">Descargar APK</a>
   </div>
 </header>
 
@@ -179,7 +181,7 @@
           obtén el veredicto de riesgo, los días de mora y el monto pendiente.
         </p>
         <div class="cta">
-          <a class="btn cyan" href="https://dah-assessment-apk.netlify.app/app-release.apk">
+          <a class="btn cyan" href="app-release.apk">
             Descargar APK <small>4.6 MB</small>
           </a>
           <a class="btn ghost" href="#capturas">Ver capturas</a>
@@ -309,7 +311,7 @@
           <li>Pulsa <strong>Consultar assessment</strong> y verás los datos del caso.</li>
         </ol>
         <p style="margin:22px 0 0">
-          <a class="btn" href="https://dah-assessment-apk.netlify.app/app-release.apk">Descargar APK · 4.6 MB</a>
+          <a class="btn" href="app-release.apk">Descargar APK · 4.6 MB</a>
         </p>
         <p class="fineprint">
           Paquete: <code>pe.edu.urp.dah</code> · firma release · mínimo Android 8 (API 26) ·
