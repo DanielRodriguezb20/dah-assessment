@@ -1,9 +1,10 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DAH Assessment Â· consulta de Assessment en Android</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20108%20108%22%3E%3Crect%20width%3D%22108%22%20height%3D%22108%22%20rx%3D%2224%22%20fill%3D%22%230E3B54%22%2F%3E%3Cpath%20d%3D%22M29.75%2068a28%2028%200%201%201%2048.5%200%22%20fill%3D%22none%22%20stroke%3D%22%237FD1E0%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M54%2054%2069.6%2045%22%20stroke%3D%22%23fff%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<title>DAH Assessment · consulta de Assessment en Android</title>
 <meta name="description" content="App Android que consulta el Assessment de Delinquent Account Handling con AWS API Gateway, Lambda y DynamoDB. Trabajo de Arquitectura Empresarial, URP.">
 <meta name="theme-color" content="#0E3B54">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -170,12 +171,12 @@
   <section class="hero">
     <div class="wrap">
       <div>
-        <p class="eyebrow">Arquitectura Empresarial Â· URP Â· 2026-2</p>
+        <p class="eyebrow">Arquitectura Empresarial · URP · 2026-2</p>
         <h1>Delinquent Account <span>Handling</span></h1>
         <p class="lede">
           App Android para consultar el <strong>Assessment</strong> de un caso de cobranza.
           Backend real en AWS: API Gateway, Lambda y DynamoDB. Consulta por dos identificadores y
-          obtÃ©n el veredicto de riesgo, los dÃ­as de mora y el monto pendiente.
+          obtén el veredicto de riesgo, los días de mora y el monto pendiente.
         </p>
         <div class="cta">
           <a class="btn cyan" href="app-release.apk">
@@ -185,7 +186,7 @@
         </div>
         <ul class="meta">
           <li>Android 8+</li>
-          <li>Item 23 Â· cÃ³digo 202310520</li>
+          <li>Item 23 · código 202310520</li>
           <li>Tabla DelinquentAccountHandling_Assessment</li>
         </ul>
       </div>
@@ -193,11 +194,11 @@
       <div>
         <div class="shot hero-shot">
           <img src="img/01-consulta-exitosa.png" width="1080" height="2280"
-               alt="Pantalla de resultado de la app: assessment HighRisk con 45 dÃ­as de mora, monto pendiente 12,500.50 PEN y tabla de datos.">
+               alt="Pantalla de resultado de la app: assessment HighRisk con 45 días de mora, monto pendiente 12,500.50 PEN y tabla de datos.">
         </div>
         <div class="float" aria-hidden="true">
           <div class="n">45</div>
-          <div class="u">dÃ­as de mora Â· HighRisk</div>
+          <div class="u">días de mora · HighRisk</div>
           <div class="bar"><i></i></div>
         </div>
       </div>
@@ -207,14 +208,14 @@
   <section id="capturas" class="tight">
     <div class="wrap">
       <div class="sec-head">
-        <h2>AsÃ­ se ve</h2>
-        <p>Capturas de la app instalada, consultando el endpoint real. Tema claro y oscuro, mÃ¡s el manejo de error cuando el assessment no existe.</p>
+        <h2>Así se ve</h2>
+        <p>Capturas de la app instalada, consultando el endpoint real. Tema claro y oscuro, más el manejo de error cuando el assessment no existe.</p>
       </div>
       <div class="shots">
         <figure class="shot-item" style="margin:0">
           <div class="shot"><img src="img/01-consulta-exitosa.png" width="1080" height="2280" loading="lazy"
-            alt="Consulta exitosa: chip HighRisk, 45 dÃ­as de mora, ID assessment ASM-0001, monto 12,500.50 PEN."></div>
-          <figcaption class="cap">Consulta exitosa Â· HTTP 200</figcaption>
+            alt="Consulta exitosa: chip HighRisk, 45 días de mora, ID assessment ASM-0001, monto 12,500.50 PEN."></div>
+          <figcaption class="cap">Consulta exitosa · HTTP 200</figcaption>
         </figure>
         <figure class="shot-item" style="margin:0">
           <div class="shot"><img src="img/02-tema-oscuro.png" width="1080" height="2280" loading="lazy"
@@ -224,7 +225,7 @@
         <figure class="shot-item" style="margin:0">
           <div class="shot"><img src="img/03-error-404.png" width="1080" height="2280" loading="lazy"
             alt="Estado de error: tarjeta roja con el mensaje No existe un assessment con esos IDs."></div>
-          <figcaption class="cap">Error 404 explicado en espaÃ±ol</figcaption>
+          <figcaption class="cap">Error 404 explicado en español</figcaption>
         </figure>
       </div>
     </div>
@@ -233,13 +234,13 @@
   <section id="como-funciona">
     <div class="wrap">
       <div class="sec-head">
-        <h2>CÃ³mo funciona</h2>
+        <h2>Cómo funciona</h2>
         <p>La app no guarda datos: cada consulta viaja al API desplegado en AWS.</p>
       </div>
       <div class="flow">
         <article class="step">
           <h3>API Gateway</h3>
-          <p>Ruta <code>GET</code> con dos parÃ¡metros en la URL: la cuenta y el assessment. Etapa <code>prod</code> publicada.</p>
+          <p>Ruta <code>GET</code> con dos parámetros en la URL: la cuenta y el assessment. Etapa <code>prod</code> publicada.</p>
         </article>
         <article class="step">
           <h3>Lambda</h3>
@@ -257,7 +258,7 @@
     <div class="wrap">
       <div class="sec-head">
         <h2>El API</h2>
-        <p>Un solo mÃ©todo GET, verificado desde un cliente externo.</p>
+        <p>Un solo método GET, verificado desde un cliente externo.</p>
       </div>
 
       <div class="api">
@@ -275,7 +276,7 @@
             <tbody>
               <tr><td>IDs existentes</td><td><strong>200</strong> + JSON del assessment</td></tr>
               <tr><td>Assessment inexistente</td><td><span class="tag">404</span> <code>{"error":"Assessment no encontrado"}</code></td></tr>
-              <tr><td>ID con caracteres invÃ¡lidos</td><td><span class="tag">400</span> <code>{"error":"ParÃ¡metros invÃ¡lidos"}</code></td></tr>
+              <tr><td>ID con caracteres inválidos</td><td><span class="tag">400</span> <code>{"error":"Parámetros inválidos"}</code></td></tr>
             </tbody>
           </table>
         </div>
@@ -298,20 +299,20 @@
     <div class="wrap">
       <div class="sec-head">
         <h2>Instalar en el celular</h2>
-        <p>No requiere cuenta ni configuraciÃ³n: el endpoint ya estÃ¡ compilado en la app.</p>
+        <p>No requiere cuenta ni configuración: el endpoint ya está compilado en la app.</p>
       </div>
       <div class="install">
         <ol class="steps">
-          <li>Descarga el APK con el botÃ³n de abajo (4.6 MB).</li>
-          <li>Al abrirlo, Android pedirÃ¡ permitir la instalaciÃ³n desde esa fuente: acepta.</li>
+          <li>Descarga el APK con el botón de abajo (4.6 MB).</li>
+          <li>Al abrirlo, Android pedirá permitir la instalación desde esa fuente: acepta.</li>
           <li>Abre <strong>DAH Assessment</strong>; los IDs <code>DAH-1001</code> y <code>ASM-0001</code> vienen cargados.</li>
-          <li>Pulsa <strong>Consultar assessment</strong> y verÃ¡s los datos del caso.</li>
+          <li>Pulsa <strong>Consultar assessment</strong> y verás los datos del caso.</li>
         </ol>
         <p style="margin:22px 0 0">
-          <a class="btn" href="app-release.apk">Descargar APK Â· 4.6 MB</a>
+          <a class="btn" href="app-release.apk">Descargar APK · 4.6 MB</a>
         </p>
         <p class="fineprint">
-          Paquete: <code>pe.edu.urp.dah</code> Â· firma release Â· mÃ­nimo Android 8 (API 26) Â·
+          Paquete: <code>pe.edu.urp.dah</code> · firma release · mínimo Android 8 (API 26) ·
           SHA-256: 115EE384D65967390CBAED7FACBBC5A3F0665B002AFED5EB1CCA1D16A865B516
         </p>
       </div>
@@ -321,8 +322,8 @@
 
 <footer>
   <div class="wrap">
-    <p style="margin:0">Daniel Andres Rodriguez Bejar Â· cÃ³digo 202310520 Â· item 23</p>
-    <p style="margin:0">Arquitectura Empresarial Â· Grupo 01-0 Â· URP</p>
+    <p style="margin:0">Daniel Andres Rodriguez Bejar · código 202310520 · item 23</p>
+    <p style="margin:0">Arquitectura Empresarial · Grupo 01-0 · URP</p>
   </div>
 </footer>
 
