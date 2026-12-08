@@ -1,0 +1,330 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAH Assessment Â· consulta de Assessment en Android</title>
+<meta name="description" content="App Android que consulta el Assessment de Delinquent Account Handling con AWS API Gateway, Lambda y DynamoDB. Trabajo de Arquitectura Empresarial, URP.">
+<meta name="theme-color" content="#0E3B54">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E3B54;
+    --ink-deep:#08202E;
+    --cyan:#7FD1E0;
+    --cyan-soft:#C6DDE6;
+    --surface:#F6F8FA;
+    --card:#FFFFFF;
+    --text:#0D1B21;
+    --muted:#4A5B63;
+    --line:#CBD7DC;
+    --high-bg:#FBE4E1;
+    --high-fg:#A12518;
+    --radius:18px;
+    --max:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{animation:none!important;transition:none!important}}
+  body{
+    margin:0;background:var(--surface);color:var(--text);
+    font-family:Sora,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 20px}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:16px;top:16px;background:#fff;color:#000;padding:10px 14px;border-radius:8px;z-index:99}
+  :focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+
+  /* nav */
+  .nav{position:sticky;top:0;z-index:20;background:rgba(14,59,84,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
+  .nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+  .brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:600;letter-spacing:-.01em;text-decoration:none;margin-right:auto}
+  .brand svg{width:26px;height:26px;flex:none}
+  .nav a.link{color:var(--cyan-soft);text-decoration:none;font-size:14px;padding:8px 4px;display:none}
+  .nav a.link:hover{color:#fff}
+  @media(min-width:820px){.nav a.link{display:inline}}
+
+  /* buttons */
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;justify-content:center;
+    background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:15px;
+    padding:14px 22px;border-radius:999px;border:1px solid transparent;
+    transition:transform .15s ease,background .15s ease;min-height:48px;
+  }
+  .btn:hover{background:#0a2f44;transform:translateY(-1px)}
+  .btn.small{padding:10px 18px;font-size:14px;min-height:44px}
+  .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+  .btn.ghost:hover{background:rgba(255,255,255,.08)}
+  .btn.cyan{background:var(--cyan);color:var(--ink-deep)}
+  .btn.cyan:hover{background:#9adcea}
+  .btn small{font-weight:400;opacity:.75;font-size:12px}
+
+  /* hero */
+  .hero{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+  .hero::after{
+    content:"";position:absolute;inset:auto -10% -40% auto;width:520px;height:520px;
+    background:radial-gradient(circle,rgba(127,209,224,.22),transparent 65%);pointer-events:none;
+  }
+  .hero .wrap{display:grid;gap:36px;padding-top:48px;padding-bottom:64px}
+  @media(min-width:900px){.hero .wrap{grid-template-columns:1.05fr .95fr;align-items:center;padding-top:72px;padding-bottom:80px;gap:48px}}
+  .eyebrow{margin:0 0 14px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);font-weight:600}
+  h1{margin:0;font-size:clamp(30px,5vw,46px);line-height:1.1;letter-spacing:-.03em;font-weight:700}
+  h1 span{color:var(--cyan)}
+  .lede{margin:18px 0 0;font-size:clamp(15px,1.6vw,17px);color:var(--cyan-soft);max-width:46ch}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;list-style:none;padding:0}
+  .meta li{font-size:12px;color:var(--cyan-soft);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:6px 12px}
+
+  /* hero device */
+  .shot{border-radius:30px;overflow:hidden;border:8px solid #05161f;box-shadow:0 30px 60px -30px rgba(0,0,0,.75);background:#05161f}
+  .shot img{width:100%;height:auto}
+  .hero-shot{max-width:330px;margin:0 auto}
+  .float{
+    position:relative;margin-top:-26px;margin-left:auto;margin-right:auto;max-width:230px;
+    background:var(--card);color:var(--text);border-radius:14px;padding:14px 16px;
+    box-shadow:0 18px 40px -22px rgba(0,0,0,.55);border:1px solid var(--line);
+  }
+  .float .n{font-size:32px;font-weight:700;letter-spacing:-.03em;line-height:1}
+  .float .u{font-size:12px;color:var(--muted)}
+  .bar{height:6px;border-radius:99px;background:#E3EAED;margin-top:10px;overflow:hidden}
+  .bar i{display:block;height:100%;width:50%;background:var(--high-fg);border-radius:99px}
+
+  /* sections */
+  section{padding:64px 0}
+  section.tight{padding:48px 0}
+  .sec-head{max-width:62ch}
+  h2{margin:0 0 10px;font-size:clamp(22px,3vw,30px);letter-spacing:-.02em;line-height:1.2}
+  .sec-head p{margin:0;color:var(--muted)}
+
+  /* screenshots */
+  .shots{display:grid;gap:22px;margin-top:32px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .shot-item{text-align:center}
+  .shot-item .cap{font-size:13px;color:var(--muted);margin-top:12px}
+
+  /* steps */
+  .flow{display:grid;gap:16px;margin-top:32px;counter-reset:step}
+  @media(min-width:820px){.flow{grid-template-columns:repeat(3,1fr)}}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;position:relative}
+  .step::before{
+    counter-increment:step;content:counter(step,decimal-leading-zero);
+    font-size:12px;font-weight:600;color:var(--ink);background:var(--cyan);
+    padding:4px 9px;border-radius:999px;display:inline-block;margin-bottom:12px;
+  }
+  .step h3{margin:0 0 6px;font-size:16px}
+  .step p{margin:0;font-size:14px;color:var(--muted)}
+  .step code{font-size:12px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+
+  /* api */
+  .api{background:var(--ink-deep);color:#fff;border-radius:var(--radius);padding:26px;margin-top:32px;overflow-x:auto}
+  .api .label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);font-weight:600}
+  .api code{display:block;margin-top:10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.7;color:#EAF4F8;white-space:pre-wrap;word-break:break-word}
+  .grid2{display:grid;gap:22px;margin-top:26px}
+  @media(min-width:860px){.grid2{grid-template-columns:1.15fr .85fr}}
+  table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  caption{text-align:left;font-size:12px;color:var(--muted);padding:0 0 8px}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--surface)}
+  tr:last-child td{border-bottom:0}
+  td code,th code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+  .tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--high-bg);color:var(--high-fg)}
+
+  /* install */
+  .install{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin-top:32px}
+  ol.steps{margin:0;padding-left:20px}
+  ol.steps li{margin:0 0 10px;color:var(--muted)}
+  ol.steps li:last-child{margin-bottom:0}
+  .fineprint{margin-top:16px;font-size:12px;color:var(--muted);word-break:break-all}
+
+  footer{background:var(--ink);color:var(--cyan-soft);padding:36px 0;font-size:13px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+  footer a{color:#fff}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 108 108" aria-hidden="true">
+        <path d="M29.75 68a28 28 0 1 1 48.5 0" fill="none" stroke="#7FD1E0" stroke-width="7" stroke-linecap="round"/>
+        <path d="M54 54 69.6 45" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+      DAH Assessment
+    </a>
+    <a class="link" href="#capturas">Capturas</a>
+    <a class="link" href="#como-funciona">Arquitectura</a>
+    <a class="link" href="#api">API</a>
+    <a class="btn small cyan" href="app-release.apk">Descargar APK</a>
+  </div>
+</header>
+
+<main id="contenido">
+  <div id="top"></div>
+
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Arquitectura Empresarial Â· URP Â· 2026-2</p>
+        <h1>Delinquent Account <span>Handling</span></h1>
+        <p class="lede">
+          App Android para consultar el <strong>Assessment</strong> de un caso de cobranza.
+          Backend real en AWS: API Gateway, Lambda y DynamoDB. Consulta por dos identificadores y
+          obtÃ©n el veredicto de riesgo, los dÃ­as de mora y el monto pendiente.
+        </p>
+        <div class="cta">
+          <a class="btn cyan" href="app-release.apk">
+            Descargar APK <small>4.6 MB</small>
+          </a>
+          <a class="btn ghost" href="#capturas">Ver capturas</a>
+        </div>
+        <ul class="meta">
+          <li>Android 8+</li>
+          <li>Item 23 Â· cÃ³digo 202310520</li>
+          <li>Tabla DelinquentAccountHandling_Assessment</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="shot hero-shot">
+          <img src="img/01-consulta-exitosa.png" width="1080" height="2280"
+               alt="Pantalla de resultado de la app: assessment HighRisk con 45 dÃ­as de mora, monto pendiente 12,500.50 PEN y tabla de datos.">
+        </div>
+        <div class="float" aria-hidden="true">
+          <div class="n">45</div>
+          <div class="u">dÃ­as de mora Â· HighRisk</div>
+          <div class="bar"><i></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="capturas" class="tight">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>AsÃ­ se ve</h2>
+        <p>Capturas de la app instalada, consultando el endpoint real. Tema claro y oscuro, mÃ¡s el manejo de error cuando el assessment no existe.</p>
+      </div>
+      <div class="shots">
+        <figure class="shot-item" style="margin:0">
+          <div class="shot"><img src="img/01-consulta-exitosa.png" width="1080" height="2280" loading="lazy"
+            alt="Consulta exitosa: chip HighRisk, 45 dÃ­as de mora, ID assessment ASM-0001, monto 12,500.50 PEN."></div>
+          <figcaption class="cap">Consulta exitosa Â· HTTP 200</figcaption>
+        </figure>
+        <figure class="shot-item" style="margin:0">
+          <div class="shot"><img src="img/02-tema-oscuro.png" width="1080" height="2280" loading="lazy"
+            alt="La misma pantalla en tema oscuro, con la paleta adaptada."></div>
+          <figcaption class="cap">Tema oscuro</figcaption>
+        </figure>
+        <figure class="shot-item" style="margin:0">
+          <div class="shot"><img src="img/03-error-404.png" width="1080" height="2280" loading="lazy"
+            alt="Estado de error: tarjeta roja con el mensaje No existe un assessment con esos IDs."></div>
+          <figcaption class="cap">Error 404 explicado en espaÃ±ol</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-funciona">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>CÃ³mo funciona</h2>
+        <p>La app no guarda datos: cada consulta viaja al API desplegado en AWS.</p>
+      </div>
+      <div class="flow">
+        <article class="step">
+          <h3>API Gateway</h3>
+          <p>Ruta <code>GET</code> con dos parÃ¡metros en la URL: la cuenta y el assessment. Etapa <code>prod</code> publicada.</p>
+        </article>
+        <article class="step">
+          <h3>Lambda</h3>
+          <p><code>getAssessment</code> valida los IDs, lee DynamoDB y responde 200, 404 o 400 sin exponer detalles internos.</p>
+        </article>
+        <article class="step">
+          <h3>DynamoDB</h3>
+          <p>Tabla <code>DelinquentAccountHandling_Assessment</code> con clave <code>DAH#{id}</code> y <code>ASSESSMENT#{id}</code>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="api" class="tight">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>El API</h2>
+        <p>Un solo mÃ©todo GET, verificado desde un cliente externo.</p>
+      </div>
+
+      <div class="api">
+        <span class="label">Endpoint en vivo</span>
+        <code>https://lupcdxbvj1.execute-api.us-east-2.amazonaws.com/prod/DelinquentAccountHandling/{delinquentaccounthandlingid}/Assessment/{assessmentid}/Retrieve</code>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <table>
+            <caption>Casos probados contra el endpoint desplegado</caption>
+            <thead>
+              <tr><th>Caso</th><th>Respuesta</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>IDs existentes</td><td><strong>200</strong> + JSON del assessment</td></tr>
+              <tr><td>Assessment inexistente</td><td><span class="tag">404</span> <code>{"error":"Assessment no encontrado"}</code></td></tr>
+              <tr><td>ID con caracteres invÃ¡lidos</td><td><span class="tag">400</span> <code>{"error":"ParÃ¡metros invÃ¡lidos"}</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <table>
+            <caption>Modelo en DynamoDB</caption>
+            <thead><tr><th>Atributo</th><th>Valor</th></tr></thead>
+            <tbody>
+              <tr><td><code>PK</code></td><td><code>DAH#DAH-1001</code></td></tr>
+              <tr><td><code>SK</code></td><td><code>ASSESSMENT#ASM-0001</code></td></tr>
+              <tr><td><code>payload</code></td><td>Map con los campos del assessment</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="instalar">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Instalar en el celular</h2>
+        <p>No requiere cuenta ni configuraciÃ³n: el endpoint ya estÃ¡ compilado en la app.</p>
+      </div>
+      <div class="install">
+        <ol class="steps">
+          <li>Descarga el APK con el botÃ³n de abajo (4.6 MB).</li>
+          <li>Al abrirlo, Android pedirÃ¡ permitir la instalaciÃ³n desde esa fuente: acepta.</li>
+          <li>Abre <strong>DAH Assessment</strong>; los IDs <code>DAH-1001</code> y <code>ASM-0001</code> vienen cargados.</li>
+          <li>Pulsa <strong>Consultar assessment</strong> y verÃ¡s los datos del caso.</li>
+        </ol>
+        <p style="margin:22px 0 0">
+          <a class="btn" href="app-release.apk">Descargar APK Â· 4.6 MB</a>
+        </p>
+        <p class="fineprint">
+          Paquete: <code>pe.edu.urp.dah</code> Â· firma release Â· mÃ­nimo Android 8 (API 26) Â·
+          SHA-256: 115EE384D65967390CBAED7FACBBC5A3F0665B002AFED5EB1CCA1D16A865B516
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p style="margin:0">Daniel Andres Rodriguez Bejar Â· cÃ³digo 202310520 Â· item 23</p>
+    <p style="margin:0">Arquitectura Empresarial Â· Grupo 01-0 Â· URP</p>
+  </div>
+</footer>
+
+</body>
+</html>
